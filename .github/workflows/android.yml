@@ -12,14 +12,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract game files
+      - name: Extract game
         run: |
-          sudo apt-get update
-          sudo apt-get install -y unzip
-          unzip -q game.zip
-          cp -R game/. .
-          mv Music music
-          mv Sounds sounds
+            sudo apt-get update
+            sudo apt-get install -y unzip
+            mkdir extracted
+            unzip -q game.zip -d extracted
+            cp -r extracted/. .
+            ls -la
 
       - name: Create Android launcher
         run: |
